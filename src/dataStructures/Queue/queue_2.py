@@ -73,6 +73,7 @@ class Queue:
         self.count = 0
         self.max_size = 5
         self.queue = self.filArr()
+        
     def filArr(self):
         tmp = []
         for i in range(self.max_size):
