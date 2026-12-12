@@ -1,92 +1,88 @@
 import unittest
 from deque import Deque
-#4. 7.2. Добавьте для каждого из четырёх вышеупомянутых методов тесты: проверяйте изменившуюся длину очереди и наличие или отстутствие в ней добавляемого/удаляемого элемента.
-
-class DynArrayTests(unittest.TestCase):
+#7.2. Р”РѕР±Р°РІСЊС‚Рµ РґР»СЏ РєР°Р¶РґРѕРіРѕ РёР· С‡РµС‚С‹СЂС‘С… РІС‹С€РµСѓРїРѕРјСЏРЅСѓС‚С‹С… РјРµС‚РѕРґРѕРІ С‚РµСЃС‚С‹: 
+# РїСЂРѕРІРµСЂСЏР№С‚Рµ РёР·РјРµРЅРёРІС€СѓСЋСЃСЏ РґР»РёРЅСѓ РѕС‡РµСЂРµРґРё Рё РЅР°Р»РёС‡РёРµ РёР»Рё РѕС‚СЃС‚СѓС‚СЃС‚РІРёРµ 
+# РІ РЅРµР№ РґРѕР±Р°РІР»СЏРµРјРѕРіРѕ/СѓРґР°Р»СЏРµРјРѕРіРѕ СЌР»РµРјРµРЅС‚Р°.
+#addHead/removeHead Рё addTail/removeTail
+class DequeTests(unittest.TestCase):
     
-    def DynArrayToList(self, myDynArray):
+    def DequeToList(self, myDeque):
         res = []
-        tmp = myDynArray.count
-        for el in range(myDynArray.count):
-            res.append(myDynArray.__getitem__(el))
+        for i in range(myDeque.size()):
+            tmp = myDeque.removeTail()
+            res.append(tmp)
+        for j in range(len(res)):
+            myDeque.addTail(res[j])    
         return res
-
-#4.1. вставка элемента, когда в итоге размер буфера не превышен (проверьте также размер буфера);
+    
+    #1.1 test addHead
+    def test_deque_addHead(self):
+        q1 = Deque()
+        q1.addFront(1)
+        q1.addFront(2)
+        q1.addFront(3)
+        q1.addFront(4)
+        q1.addFront(5)
+        self.assertEqual(self.DequeToList(q1), [1, 2, 3, 4, 5])
+        self.assertEqual(q1.size(), 5)
         
-    def test_add_low_then_buffer(self):
-        da = DynArray()        
-        da.append(1)
-        da.append(2)
-        da.append(3)
-        da.append(4)
-        da.append(5)    
-        da.insert(3, 99)
-        self.assertEqual(self.DynArrayToList(da), [1, 2, 3, 99, 4, 5])
-        self.assertEqual(da.capacity, 16)
+    #1.2 test several addFront/removeHead and addTail/removeTail
+    def test_deque_add_remove(self):
+        q1 = Deque()
+        q1.addFront(1)
+        q1.removeFront()
+        q1.addFront(3)
+        q1.addTail(4)
+        q1.addTail(5)
+        q1.removeTail()
+        self.assertEqual(self.DequeToList(q1), [4, 3])    
+        self.assertEqual(q1.size(), 2)
+                
+    #1.3 test removeFront
+    def test_deque_removeFront(self):
+        q1 = Deque()
+        q1.addFront(1)
+        q1.addFront(2)
+        q1.addFront(3)
+        q1.addFront(4)
+        q1.addFront(5)
+        q1.removeFront()
+        self.assertEqual(self.DequeToList(q1), [1, 2, 3, 4])
+        self.assertEqual(q1.size(), 4)
         
-#4.1.1. вставка в пустой список;
+    # #1.4 addTail
+    def test_deque_addTail(self):
+        q1 = Deque()
+        q1.addTail(1)
+        q1.addTail(2)
+        q1.addTail(3)
+        q1.addTail(4)
+        q1.addTail(5)
+        self.assertEqual(self.DequeToList(q1), [5, 4, 3, 2, 1])
+        self.assertEqual(q1.size(), 5)  
+              
+    #1.5 removeTail
+    def test_deque_removeTail(self):
+        q1 = Deque()
+        q1.addTail(1)
+        q1.addTail(2)
+        q1.addTail(3)
+        q1.addTail(4)
+        q1.addTail(5)
+        q1.removeTail()
+        self.assertEqual(self.DequeToList(q1), [4, 3, 2, 1])
+        self.assertEqual(q1.size(), 4)
+                         
+    #1.6 empty removeTail
+    def test_deque_empty_removeTail(self):
+        q1 = Deque()
+        self.assertEqual(q1.removeTail(), None)
         
-    def test_add_low_then_buffer(self):
-        da = DynArray()        
-        da.insert(0, 99)
-        self.assertEqual(self.DynArrayToList(da), [99])
-        self.assertEqual(da.capacity, 16)        
-
-#4.2 вставка элемента, когда в результате превышен размер буфера (проверьте также корректное изменение размера буфера);
-
-    def test_add_more_then_buffer(self):
-        da = DynArray()        
-        for i in range(30):
-            da.append(i)    
-        da.insert(3, 99)
-        self.assertEqual(self.DynArrayToList(da), [0, 1, 2, 99, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29])
-        self.assertEqual(da.capacity, 32)
-
-#4.3 попытка вставки элемента в недопустимую позицию;
-
-    def test_add_not_exist_element(self):
-        da = DynArray()        
-        for i in range(30):
-            da.append(i)            
-        try:
-            da.insert(100, 99)
-        except:
-              pass # success      
-        self.assertEqual(da.capacity, 32)
-
-#4.4 удаление элемента, когда в результате размер буфера остаётся прежним (проверьте также размер буфера);
-
-    def test_delete_low_then_buffer(self):
-        da = DynArray()
-        for i in range(5):
-            da.append(i)            
-        da.delete(3)
-        self.assertEqual(self.DynArrayToList(da), [0, 1, 2, 4])
-        self.assertEqual(da.capacity, 16)
-
-#4.5 удаление элемента, когда в результате понижается размер буфера (проверьте также корректное изменение размера буфера);
-
-    def test_delete_resize_buffer(self):
-        da = DynArray()
-        for i in range(40):
-            da.append(i)
-        for i in range(30):
-            da.delete(0)                            
-        self.assertEqual(self.DynArrayToList(da), [30, 31, 32, 33, 34, 35, 36, 37, 38, 39])
-        self.assertEqual(da.capacity, 18)
-
-#4.6 попытка удаления элемента в недопустимой позиции.
-
-    def test_delete_not_exist_element(self):
-        da = DynArray()        
-        for i in range(30):
-            da.append(i)            
-        try:
-            da.delete(100, 99)
-        except:
-              pass # success      
-        self.assertEqual(da.capacity, 32)
-
+    #1.7 empty removeHead
+    def test_deque_empty_removeFront(self):
+        q1 = Deque()
+        self.assertEqual(q1.removeFront(), None)    
+        
 if __name__ == '__main__':
     unittest.main()
      
