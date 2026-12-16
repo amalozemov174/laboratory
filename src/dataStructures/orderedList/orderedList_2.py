@@ -1,5 +1,3 @@
-from orderedList import OrderedList
-from orderedList import Node
 #8.* Добавьте метод удаления всех дубликатов из упорядоченного списка.
 def delete(val, myOrdereList):
     node = myOrdereList.head
